@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Use TanStack Start file routes with shared layout in __root; the owner approved this instead of a vanilla static site.
+- Keep editable business details in src/lib/config.ts and project/template/review content in src/lib/data.ts to support honest, simple updates.
+- Keep enquiry preparation client-only and unpersisted; the owner explicitly requests visitor-initiated WhatsApp/email drafts without a backend.
