@@ -20,7 +20,9 @@ The form validates and prepares a message. It stores nothing and sends nothing i
 
 ## Design and accessibility
 
-`src/styles.css` contains semantic colour tokens, typography, spacing, layout and responsive styles. Sora and Inter are served by Google Fonts, an external font service, with system fallbacks and display=swap. Icons use Lucide. Shared navigation and footer are in `src/components/apex/layout.tsx`. Radix dialogs provide keyboard focus trapping, Escape, backdrop closing and scroll locking. Reduced-motion preference is respected. There are no autoplaying media, fake avatars, stock client photographs or looping neon effects. The CSS concept previews use their own illustrative colours within the specified restrained blue/navy direction of the surrounding site.
+`src/styles.css` contains semantic colour tokens, typography, spacing, layout and responsive styles. Cormorant Garamond and Inter are served by Google Fonts, an external font service, with system fallbacks and display=swap. Icons use Lucide. Shared navigation and footer are in `src/components/apex/layout.tsx`. Radix dialogs provide keyboard focus trapping, Escape, backdrop closing and scroll locking. Reduced-motion preference is respected. There are no autoplaying media, fake avatars, stock client photographs or looping neon effects. The CSS concept previews use their own illustrative colours within the warm espresso, champagne and bronze direction of the surrounding site.
+
+The homepage uses an original AI-generated studio mood illustration, explicitly labelled as not the actual office. It is optimised to WebP and served through Lovable Assets. The supplied reference image itself is not embedded. A visitor can open the creative portfolio concept from the homepage; all concept labels and existing enquiry behaviour remain intact.
 
 ## Metadata and deployment
 

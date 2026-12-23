@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -19,6 +19,8 @@ import { pageHead } from "@/lib/config";
 import { projects } from "@/lib/data";
 import { Preview } from "@/components/apex/preview";
 import { ProjectCTA, ProjectCard, SectionHeading } from "@/components/apex/shared";
+import studioAsset from "@/assets/apex-studio-luxury.webp.asset.json";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { EnquirySection } from "@/components/apex/enquiry";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -31,6 +33,7 @@ export const Route = createFileRoute("/")({
 });
 function Home() {
   const content = useRef<HTMLDivElement>(null);
+  const [showConcept, setShowConcept] = useState(false);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(
@@ -54,7 +57,15 @@ function Home() {
   return (
     <div ref={content}>
       <section className="hero">
-        <div className="hero-grid-lines" aria-hidden="true" />
+        <img
+          className="luxury-studio-image"
+          src={studioAsset.url}
+          alt=""
+          width={1472}
+          height={1104}
+          fetchPriority="high"
+        />
+        <div className="luxury-hero-scrim" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-copy">
             <span className="eyebrow">
@@ -92,37 +103,26 @@ function Home() {
               </span>
             </div>
           </div>
-          <div className="hero-visual">
-            <div className="visual-caption">
-              <span className="status-dot" />
-              IDEAS, BROUGHT TO LIFE<span>01 / CONCEPT</span>
+          <div className="hero-visual luxury-visual">
+            <div className="luxury-vision">
+              <span />
+              Your vision.
+              <br />
+              Our craft.
             </div>
-            <div className="browser-window">
-              <div className="browser-toolbar">
-                <span className="browser-dots">● ● ●</span>
-                <span>apexweb / concept-preview</span>
-                <ArrowUpRight size={12} />
-              </div>
-              <Preview theme="studio" large />
-            </div>
-            <div className="floating-label label-code">
-              <span className="icon-box">
-                <Code2 size={18} />
+            <button
+              className="studio-explore"
+              onClick={() => setShowConcept(true)}
+              aria-label="Explore our design concept"
+            >
+              <span className="studio-play">
+                <ArrowUpRight size={22} />
               </span>
-              <div>
-                <strong>Built with purpose.</strong>
-                <small>Clean code. Thoughtful details.</small>
-              </div>
-            </div>
-            <div className="floating-label label-responsive">
-              <Smartphone size={18} />
-              <span>Every screen. Every detail.</span>
-              <Check size={15} />
-            </div>
-            <div className="visual-footnote">
-              <span>DESIGN CONCEPT — NOT A CLIENT PROJECT</span>
-              <span>↗</span>
-            </div>
+              <span>
+                Explore a design concept<small>Original ideas. Thoughtful execution.</small>
+              </span>
+            </button>
+            <span className="studio-disclaimer">STUDIO MOOD ILLUSTRATION · NOT OUR OFFICE</span>
           </div>
         </div>
         <div className="container hero-bottom">
@@ -135,6 +135,53 @@ function Home() {
           </span>
         </div>
       </section>
+      <div className="container luxury-promise-strip">
+        {[
+          { icon: Zap, title: "Performance by design", text: "Lean pages. Thoughtful details." },
+          {
+            icon: PanelsTopLeft,
+            title: "Distinctive design",
+            text: "A presence that feels like you.",
+          },
+          {
+            icon: Check,
+            title: "Clear communication",
+            text: "A considered, collaborative process.",
+          },
+          { icon: Globe2, title: "Built for your business", text: "Purpose behind every page." },
+        ].map((item) => (
+          <div key={item.title}>
+            <item.icon size={27} />
+            <div>
+              <strong>{item.title}</strong>
+              <p>{item.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <Dialog open={showConcept} onOpenChange={setShowConcept}>
+        <DialogContent className="apex-dialog">
+          <span className="eyebrow">THE ART OF A FIRST IMPRESSION</span>
+          <DialogTitle>Thoughtful design, brought to life.</DialogTitle>
+          <DialogDescription>
+            An original creative portfolio concept. This is a design exploration, not a paid client
+            project.
+          </DialogDescription>
+          <Preview theme="studio" large />
+          <p>
+            Considered typography, intentional space and a clear path to the next conversation.
+            Explore our catalogue to see more.
+          </p>
+          <Link
+            to="/catalogue"
+            className="button button-primary"
+            onClick={() => setShowConcept(false)}
+          >
+            Explore the catalogue
+            <ArrowUpRight size={17} />
+          </Link>
+        </DialogContent>
+      </Dialog>
       <section id="services" className="section services-section">
         <div className="container">
           <div className="heading-row">
