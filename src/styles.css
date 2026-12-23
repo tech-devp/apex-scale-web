@@ -1271,10 +1271,12 @@ button:disabled {
   font-size: 12px;
 }
 .mobile-menu {
-  background: var(--card);
+  background: color-mix(in oklch, var(--background) 55%, transparent);
+  backdrop-filter: blur(24px);
   width: calc(100% - 24px);
   max-width: 460px;
-  border-radius: 14px;
+  border: 0;
+  border-radius: 28px;
 }
 .mobile-menu nav {
   display: flex;
@@ -1287,9 +1289,13 @@ button:disabled {
   text-align: left;
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 16px;
   display: flex;
   align-items: center;
+  transition:
+    color 200ms var(--ease),
+    transform 200ms var(--ease);
 }
 .page-intro {
   padding-top: var(--s8);
@@ -1329,9 +1335,10 @@ button:disabled {
   border-block: 1px solid var(--border);
   padding-block: 16px;
   align-items: center;
-  position: sticky;
-  top: 88px;
-  background: var(--background);
+  position: static;
+  top: auto;
+  background: transparent;
+  border-block: 0;
   z-index: 10;
 }
 .filter-pills {
@@ -1348,14 +1355,18 @@ button:disabled {
   white-space: nowrap;
   scroll-snap-align: start;
   background: none;
-  border: 1px solid transparent;
-  border-radius: 5px;
+  border: 0;
+  border-radius: 999px;
   color: var(--muted-foreground);
+  transition:
+    color 200ms var(--ease),
+    transform 200ms var(--ease),
+    background 200ms var(--ease);
 }
 .filter-pills button[aria-pressed="true"] {
-  background: var(--card);
-  color: var(--cyan);
-  border-bottom-color: var(--cyan);
+  background: transparent;
+  color: var(--primary);
+  border: 0;
 }
 .filter-pills button:hover {
   color: var(--foreground);
@@ -1874,9 +1885,9 @@ button:disabled {
     font-size: 13px;
   }
   .filter-toolbar {
-    top: 76px;
+    top: auto;
     padding: 12px 0;
-    position: relative;
+    position: static;
   }
   .filter-pills {
     margin-inline: -20px;
@@ -2156,12 +2167,16 @@ h4 {
 }
 .header-inner {
   height: 68px;
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  background: color-mix(in oklch, var(--card) 76%, transparent);
-  backdrop-filter: blur(12px);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  backdrop-filter: blur(18px) saturate(120%);
   padding-inline: 32px;
-  box-shadow: 0 8px 32px color-mix(in oklch, var(--background) 20%, transparent);
+  box-shadow: none;
+  animation: navigation-enter 650ms var(--ease) both;
+  transition:
+    backdrop-filter 300ms var(--ease),
+    transform 300ms var(--ease);
 }
 .site-header.scrolled {
   position: fixed;
@@ -2633,7 +2648,7 @@ h4 {
   }
   .header-inner {
     height: 64px;
-    border-radius: 12px;
+    border-radius: 999px;
     padding-inline: 16px;
   }
   .brand {
@@ -2741,7 +2756,7 @@ h4 {
     padding: 20px 0;
   }
   .filter-toolbar {
-    top: 88px;
+    top: auto;
   }
   .project-card h3 {
     font-size: 30px;
@@ -2843,5 +2858,112 @@ h4 {
   }
   .button-header {
     min-height: 44px;
+  }
+}
+
+
+/* Transparent navigation, motion and direct form feedback. */
+@keyframes navigation-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.desktop-nav a,
+.desktop-nav button,
+.menu-button {
+  transition:
+    color 200ms var(--ease),
+    transform 200ms var(--ease);
+}
+.desktop-nav a:hover,
+.desktop-nav button:hover,
+.mobile-menu nav a:hover,
+.mobile-menu nav button:hover {
+  transform: translateY(-2px);
+}
+.button {
+  transition:
+    background 220ms var(--ease),
+    color 220ms var(--ease),
+    box-shadow 220ms var(--ease),
+    transform 220ms var(--ease);
+}
+.button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px color-mix(in oklch, var(--primary) 18%, transparent);
+}
+.button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+.filter-pills button:hover {
+  transform: translateY(-2px);
+  background: color-mix(in oklch, var(--foreground) 5%, transparent);
+}
+.filter-pills button:active {
+  transform: scale(0.96);
+}
+.form-status {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.form-status.success {
+  color: var(--primary);
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+}
+.form-status.error {
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--secondary) 60%, transparent);
+}
+.form-note {
+  display: block;
+  font-size: 9px;
+  color: var(--muted-foreground);
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.review-form {
+  min-width: 0;
+}
+.review-form .form-grid {
+  gap: 12px;
+}
+.checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 20px;
+}
+.checkbox-field input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+.checkbox-field label {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-inner {
+    animation: none;
+  }
+  .desktop-nav a:hover,
+  .desktop-nav button:hover,
+  .mobile-menu nav a:hover,
+  .mobile-menu nav button:hover,
+  .filter-pills button:hover,
+  .filter-pills button:active,
+  .button:hover:not(:disabled),
+  .button:active:not(:disabled) {
+    transform: none;
   }
 }

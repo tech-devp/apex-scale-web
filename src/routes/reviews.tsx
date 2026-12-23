@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Quote, ArrowUpRight } from "lucide-react";
 import { pageHead } from "@/lib/config";
 import { reviews } from "@/lib/data";
-import { ProjectCTA, ContactActions, ClosingCTA } from "@/components/apex/shared";
+import { ProjectCTA, ClosingCTA } from "@/components/apex/shared";
+import { ReviewForm } from "@/components/apex/review-form";
 export const Route = createFileRoute("/reviews")({
   head: () =>
     pageHead(
@@ -81,7 +82,7 @@ function Reviews() {
               before publishing it.
             </p>
           </div>
-          <ContactActions message="Hi APEX WEB, I’d like to share feedback about our project.\n\nName:\nBusiness:\nProject:\nMy feedback:\nPermission to publish:" />
+          <ReviewForm />
         </div>
       </section>
       <ClosingCTA />

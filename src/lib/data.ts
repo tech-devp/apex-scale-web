@@ -152,7 +152,7 @@ export const templates: Template[] = templateCategories.map((category, index) =>
   pages: ["Home", "Services / Offerings", "About", "Contact"],
   features:
     index === 0
-      ? ["Menu section", "Gallery", "Reservation enquiry", "WhatsApp link"]
+      ? ["Menu section", "Gallery", "Reservation enquiry", "Contact section"]
       : ["Clear offerings", "Flexible gallery", "Mobile-first layout", "Enquiry section"],
   theme: index === 0 ? "restaurant" : index % 2 === 0 ? "business" : "studio",
   customisable: [

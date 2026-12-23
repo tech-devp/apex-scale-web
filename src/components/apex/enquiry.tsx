@@ -1,46 +1,57 @@
 import { useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Mail, MessageCircle, Check } from "lucide-react";
-import { config, enquiryMessage, validateEnquiry, type Enquiry } from "@/lib/config";
-import { ContactActions, SectionHeading } from "./shared";
+import { ArrowRight, Send, Check } from "lucide-react";
+import { config, validateEnquiry, type Enquiry } from "@/lib/config";
+import { submitFormspree } from "@/lib/formspree";
+import { SectionHeading } from "./shared";
 const initial: Enquiry = {
   name: "",
   business: "",
   email: "",
-  phone: "",
   type: "Business site",
   description: "",
   budget: "",
   timeline: "",
-  website: "",
 };
+type FormStatus = "idle" | "submitting" | "success" | "error";
 export function EnquirySection() {
   const [value, setValue] = useState(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [draft, setDraft] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState("");
+  const [status, setStatus] = useState<FormStatus>("idle");
   const summary = useRef<HTMLDivElement>(null);
   const field = (key: keyof Enquiry) => ({
+    name: key,
     value: value[key],
     onChange: (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
     ) => {
       setValue((prev) => ({ ...prev, [key]: e.target.value }));
-      setDraft("");
-      setCopied(false);
+      setStatus("idle");
     },
     "aria-invalid": Boolean(errors[key]),
     "aria-describedby": errors[key] ? `error-${key}` : undefined,
   });
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (value.website) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    if (data.get("_gotcha")) return;
     const next = validateEnquiry(value);
     setErrors(next);
     if (Object.keys(next).length) {
-      setDraft("");
+      setStatus("idle");
       requestAnimationFrame(() => summary.current?.focus());
-    } else setDraft(enquiryMessage(value));
+      return;
+    }
+    setStatus("submitting");
+    data.set("_subject", `New project enquiry from ${value.name.trim()}`);
+    try {
+      await submitFormspree(config.forms.enquiry, data);
+      setValue(initial);
+      setErrors({});
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
   return (
     <section id="contact" className="contact-section section">
@@ -52,26 +63,25 @@ export function EnquirySection() {
             text="Tell us about your project. We reply as soon as we can. No obligation, no complicated brief needed."
           />
           <div className="contact-option">
-            <MessageCircle />
+            <Send />
             <div>
-              <h3>Prefer a quick conversation?</h3>
-              <p>WhatsApp: {config.whatsapp}</p>
+              <h3>Send your project brief directly.</h3>
+              <p>No phone number or WhatsApp needed.</p>
             </div>
           </div>
-          <div className="contact-option">
-            <Mail />
-            <div>
-              <h3>Put your ideas in an email.</h3>
-              <p>{config.email}</p>
-            </div>
-          </div>
-          <ContactActions />
           <p className="privacy-line">
             <Check size={15} />
-            Your ideas stay yours. No tracking. No stored submissions.
+            Your ideas stay yours. This website does not store your submission.
           </p>
         </div>
-        <form className="enquiry-form" onSubmit={submit} noValidate>
+        <form
+          className="enquiry-form"
+          action={config.forms.enquiry}
+          method="POST"
+          onSubmit={submit}
+          noValidate
+          aria-busy={status === "submitting"}
+        >
           <h3>A little about your project</h3>
           <p>Share what you have in mind. We’ll take it from there.</p>
           {Object.keys(errors).length > 0 && (
@@ -87,26 +97,19 @@ export function EnquirySection() {
               [
                 ["name", "Your name *"],
                 ["business", "Business name"],
-                ["email", "Email address"],
-                ["phone", "WhatsApp number"],
+                ["email", "Email address *"],
               ] as const
             ).map(([key, label]) => (
               <div className="field" key={key}>
                 <label htmlFor={key}>{label}</label>
                 <input
                   id={key}
-                  type={key === "email" ? "email" : key === "phone" ? "tel" : "text"}
+                  type={key === "email" ? "email" : "text"}
                   autoComplete={
-                    key === "name"
-                      ? "name"
-                      : key === "email"
-                        ? "email"
-                        : key === "phone"
-                          ? "tel"
-                          : "organization"
+                    key === "name" ? "name" : key === "email" ? "email" : "organization"
                   }
                   {...field(key)}
-                  required={key === "name"}
+                  required={key === "name" || key === "email"}
                 />
                 {errors[key] && (
                   <span id={`error-${key}`} className="field-error">
@@ -116,7 +119,6 @@ export function EnquirySection() {
               </div>
             ))}
           </div>
-          <p className="field-hint">Please provide at least an email address or WhatsApp number.</p>
           <div className="field">
             <label htmlFor="type">Project type</label>
             <select id="type" {...field("type")}>
@@ -161,41 +163,28 @@ export function EnquirySection() {
             </div>
           </div>
           <div className="honeypot" aria-hidden="true">
-            <label htmlFor="website">Leave this field empty</label>
-            <input id="website" tabIndex={-1} autoComplete="off" {...field("website")} />
+            <label htmlFor="enquiry-gotcha">Leave this field empty</label>
+            <input id="enquiry-gotcha" name="_gotcha" tabIndex={-1} autoComplete="off" />
           </div>
-          <button className="button button-primary" type="submit">
-            Prepare my enquiry
+          <button
+            className="button button-primary"
+            type="submit"
+            disabled={status === "submitting"}
+          >
+            {status === "submitting" ? "Sending enquiry…" : "Send project enquiry"}
             <ArrowRight size={17} />
           </button>
-          <small>Your details are not stored. You choose how to send your draft.</small>
-          {draft && (
-            <div className="draft-box" aria-live="polite">
-              <h4>Your enquiry is ready</h4>
-              <p>Review your message before opening WhatsApp or your email app.</p>
-              <pre>{draft}</pre>
-              <ContactActions message={draft} />
-              <button
-                className="text-link"
-                type="button"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(draft);
-                    setCopied(true);
-                    setCopyError("");
-                  } catch {
-                    setCopied(false);
-                    setCopyError(
-                      "Copy is unavailable in this browser. Select and copy the message above.",
-                    );
-                  }
-                }}
-              >
-                {copied ? "Message copied" : "Copy message"}
-              </button>
-              {copyError && <p role="status">{copyError}</p>}
-            </div>
+          {status === "success" && (
+            <p className="form-status success" role="status">
+              Thank you — your project enquiry has been submitted.
+            </p>
           )}
+          {status === "error" && (
+            <p className="form-status error" role="alert">
+              We couldn’t send your enquiry. Please try again.
+            </p>
+          )}
+          <small className="form-note">Your submission goes to APEX WEB through Formspree.</small>
         </form>
       </div>
     </section>

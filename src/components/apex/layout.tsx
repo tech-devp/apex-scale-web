@@ -1,8 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState, startTransition, type ReactNode } from "react";
-import { ArrowUpRight, Menu, MessageCircle, Check, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Menu, Check, ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { config, isConfigured, whatsappLink } from "@/lib/config";
+import { config, isConfigured } from "@/lib/config";
 import { ProjectCTA } from "./shared";
 export function Brand() {
   return (
@@ -98,7 +98,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </Link>
     </>
   );
-  const wa = whatsappLink(config.enquiry);
   return (
     <>
       <a href="#main" className="skip-link">
@@ -163,8 +162,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </nav>
             <div className="footer-contact">
               <span className="eyebrow">LET’S TALK</span>
-              <span>{config.email}</span>
-              <span>{config.whatsapp}</span>
+              <span>Tell us about your next website.</span>
               <Link to="/" hash="contact" className="text-link">
                 Start a Project
                 <ArrowUpRight size={16} />
@@ -181,17 +179,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
-      {scrolled && wa && (
-        <a
-          className="floating-contact"
-          aria-label="Enquire on WhatsApp"
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <MessageCircle />
-        </a>
-      )}
       <Dialog open={about} onOpenChange={changeAbout}>
         <DialogContent
           className="apex-dialog about-dialog"
@@ -282,7 +269,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <a href="/">Home</a> · <a href="/catalogue">Catalogue</a> ·{" "}
           <a href="/templates">Templates</a> · <a href="/reviews">Reviews</a>
         </nav>
-        <p>Contact: {config.email}. Interactive filters and enquiry drafts require JavaScript.</p>
+        <p>Use the project and review forms to contact APEX WEB. Interactive filters require JavaScript.</p>
       </noscript>
       <script
         type="application/ld+json"

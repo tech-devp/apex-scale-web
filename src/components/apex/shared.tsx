@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight, Check, MessageCircle, Mail } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { config, emailLink, whatsappLink } from "@/lib/config";
 import type { Project, Template } from "@/lib/data";
 import { Preview } from "./preview";
 export function ProjectCTA({
@@ -40,45 +39,6 @@ export function SectionHeading({
       </span>
       <h2>{title}</h2>
       {text && <p>{text}</p>}
-    </div>
-  );
-}
-export function ContactActions({ message = config.enquiry }: { message?: string }) {
-  const wa = whatsappLink(message);
-  const email = emailLink(message);
-  return (
-    <div className="contact-actions">
-      <div className="button-row">
-        {wa ? (
-          <a className="button button-primary" href={wa} target="_blank" rel="noopener noreferrer">
-            <MessageCircle size={18} />
-            Send via WhatsApp
-            <ArrowUpRight size={16} />
-          </a>
-        ) : (
-          <button className="button button-primary" disabled>
-            <MessageCircle size={18} />
-            WhatsApp not configured
-          </button>
-        )}
-        {email ? (
-          <a className="button button-secondary" href={email}>
-            <Mail size={18} />
-            Send via Email
-            <ArrowUpRight size={16} />
-          </a>
-        ) : (
-          <button className="button button-secondary" disabled>
-            <Mail size={18} />
-            Email not configured
-          </button>
-        )}
-      </div>
-      {(!wa || !email) && (
-        <p className="setup-note">
-          Contact details are awaiting the owner. Nothing is sent by this website.
-        </p>
-      )}
     </div>
   );
 }
@@ -144,9 +104,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </a>
           )}
           <h3>Request something like this</h3>
-          <ContactActions
-            message={`Hi APEX WEB, I’m interested in a website like your ${project.title} concept.`}
-          />
+          <ProjectCTA>Request something like this</ProjectCTA>
         </DialogContent>
       </Dialog>
     </>
@@ -210,9 +168,7 @@ export function TemplateCard({ template }: { template: Template }) {
               </li>
             ))}
           </ul>
-          <ContactActions
-            message={`Hi APEX WEB, I’d like to customise the ${template.name} template for my business. Please send me a quote.`}
-          />
+          <ProjectCTA>Customise this template</ProjectCTA>
         </DialogContent>
       </Dialog>
     </>
