@@ -51,8 +51,9 @@
   --s8: 72px;
   --s9: 112px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --heading: "Stardom", Impact, Georgia, serif;
-  --heading-bold: Impact, "Arial Narrow", "Stardom", sans-serif;
+  --portfolio-font: "Portfolio", "Bodoni Moda", "Stardom", Georgia, serif;
+  --heading: var(--portfolio-font);
+  --heading-bold: Impact, "Arial Narrow", var(--portfolio-font), sans-serif;
   --font-body: "Inter", sans-serif;
 }
 * {
@@ -2170,10 +2171,14 @@ h4 {
   height: 68px;
   border: 1px solid color-mix(in oklch, var(--foreground) 14%, transparent);
   border-radius: 999px;
-  background: transparent;
-  backdrop-filter: blur(18px) saturate(120%);
+  background: color-mix(in srgb, #171717 42%, transparent);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
   padding-inline: 32px;
-  box-shadow: 0 8px 32px color-mix(in oklch, var(--foreground) 6%, transparent);
+  box-shadow:
+    0 18px 48px rgb(0 0 0 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04);
   animation: navigation-enter 650ms var(--ease) both;
   transition:
     backdrop-filter 300ms var(--ease),
@@ -2183,8 +2188,9 @@ h4 {
   position: fixed;
   padding-top: 12px;
   height: 92px;
-  background: transparent;
-  backdrop-filter: none;
+  background: color-mix(in srgb, #171717 58%, transparent);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
   border: 0;
 }
 .brand {
@@ -2224,18 +2230,20 @@ h4 {
   background: color-mix(in oklch, var(--primary) 82%, var(--bronze-light));
 }
 .button-header {
-  background: var(--primary);
-  color: var(--background);
-  border: 0;
+  background: rgb(255 255 255 / 0.92);
+  color: #171717;
+  border: 1px solid rgb(255 255 255 / 0.72);
   border-radius: 999px;
   min-height: 40px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
 }
 .button-header:hover {
-  background: color-mix(in oklch, var(--primary) 82%, var(--bronze-light));
+  background: var(--bronze-light);
 }
 .menu-button {
   border-radius: 50%;
-  background: color-mix(in oklch, var(--card) 80%, transparent);
+  color: #fff;
+  background: rgb(20 20 20 / 0.42);
 }
 .hero {
   padding-top: 100px;
@@ -2257,12 +2265,12 @@ h4 {
   background:
     linear-gradient(
       90deg,
-      var(--background) 2%,
-      color-mix(in oklch, var(--background) 96%, transparent) 28%,
-      color-mix(in oklch, var(--background) 45%, transparent) 53%,
-      transparent 82%
+      oklch(0.08 0.012 62 / 0.84) 0%,
+      oklch(0.08 0.012 62 / 0.68) 28%,
+      oklch(0.08 0.012 62 / 0.28) 58%,
+      transparent 100%
     ),
-    linear-gradient(0deg, var(--background), transparent 38%);
+    linear-gradient(0deg, oklch(0.05 0.012 62 / 0.72), transparent 48%);
 }
 .hero-inner {
   grid-template-columns: 1.25fr 1fr;
@@ -2285,24 +2293,24 @@ h4 {
 .hero-copy > p {
   font-size: 15px;
   max-width: 440px;
-  color: var(--foreground);
-  opacity: 0.8;
+  color: rgb(255 255 255 / 0.86);
+  opacity: 1;
   line-height: 1.8;
   margin-top: 24px;
   margin-bottom: 28px;
 }
 .eyebrow {
-  color: var(--primary);
+  color: var(--bronze-light);
   font-size: 10px;
   letter-spacing: 0.22em;
 }
 .eyebrow > span:first-child {
   height: 1px;
   width: 34px;
-  background: var(--primary);
+  background: var(--bronze-light);
 }
 .hero-trust {
-  color: var(--muted-foreground);
+  color: rgb(255 255 255 / 0.72);
   font-size: 10px;
   margin-top: 24px;
 }
@@ -2322,11 +2330,16 @@ h4 {
   padding: 20px 26px;
   border: 1px solid var(--border-strong);
   border-radius: 14px;
-  background: color-mix(in oklch, var(--card) 75%, transparent);
-  backdrop-filter: blur(12px);
+  color: #fff;
+  background: rgb(15 15 15 / 0.34);
+  border-color: rgb(255 255 255 / 0.24);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
   margin-top: 0;
   display: block;
-  box-shadow: var(--shadow);
+  box-shadow:
+    0 20px 50px rgb(0 0 0 / 0.26),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
 }
 .luxury-vision > span {
   display: block;
@@ -2340,9 +2353,11 @@ h4 {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: color-mix(in oklch, var(--background) 70%, transparent);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-strong);
+  color: #fff;
+  background: rgb(15 15 15 / 0.38);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgb(255 255 255 / 0.24);
   border-radius: 999px;
   padding: 12px 20px;
   text-align: left;
@@ -2361,9 +2376,9 @@ h4 {
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--primary);
+  border: 1px solid var(--bronze-light);
   border-radius: 50%;
-  color: var(--primary);
+  color: var(--bronze-light);
   transition: transform 250ms;
 }
 .studio-explore:hover .studio-play {
@@ -2384,13 +2399,13 @@ h4 {
   position: absolute;
   bottom: 4px;
   right: 0;
-  color: var(--muted-foreground);
+  color: rgb(255 255 255 / 0.62);
 }
 .hero-bottom {
   padding: 18px 0;
   background: transparent;
   z-index: 1;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgb(255 255 255 / 0.22);
   position: relative;
 }
 .luxury-promise-strip {
@@ -2666,10 +2681,11 @@ h4 {
     background:
       linear-gradient(
         90deg,
-        color-mix(in oklch, var(--background) 92%, transparent),
-        color-mix(in oklch, var(--background) 40%, transparent)
+        oklch(0.06 0.01 62 / 0.78),
+        oklch(0.06 0.01 62 / 0.32) 68%,
+        transparent
       ),
-      linear-gradient(0deg, var(--background), transparent 55%);
+      linear-gradient(0deg, oklch(0.04 0.01 62 / 0.7), transparent 58%);
   }
   .hero-inner {
     grid-template-columns: 1fr;
@@ -2973,21 +2989,24 @@ h4 {
   background:
     linear-gradient(
       90deg,
-      var(--background) 2%,
-      color-mix(in oklch, var(--background) 94%, transparent) 30%,
-      color-mix(in oklch, var(--background) 30%, transparent) 58%,
-      transparent 84%
+      oklch(0.08 0.012 62 / 0.84) 0%,
+      oklch(0.08 0.012 62 / 0.68) 28%,
+      oklch(0.08 0.012 62 / 0.28) 58%,
+      transparent 100%
     ),
-    linear-gradient(0deg, var(--background), transparent 32%);
+    linear-gradient(0deg, oklch(0.05 0.012 62 / 0.72), transparent 48%);
 }
 .luxury-vision,
 .studio-explore {
-  background: color-mix(in oklch, var(--background) 78%, transparent);
-  border-color: color-mix(in oklch, var(--foreground) 14%, transparent);
-  box-shadow: 0 16px 40px color-mix(in oklch, var(--foreground) 9%, transparent);
+  color: #fff;
+  background: rgb(15 15 15 / 0.38);
+  border-color: rgb(255 255 255 / 0.24);
+  box-shadow:
+    0 20px 50px rgb(0 0 0 / 0.26),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
 }
 .studio-explore:hover {
-  background: var(--background);
+  background: rgb(42 42 42 / 0.72);
 }
 .luxury-promise-strip {
   border-color: color-mix(in oklch, var(--foreground) 12%, transparent);
@@ -3025,14 +3044,100 @@ h4 {
 .mobile-menu {
   border: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
 }
+.site-header .brand,
+.site-header .brand-light,
+.site-header .brand svg {
+  color: #fff;
+}
+.site-header .desktop-nav a,
+.site-header .desktop-nav button {
+  color: rgb(255 255 255 / 0.78);
+}
+.site-header .desktop-nav a:hover,
+.site-header .desktop-nav button:hover,
+.site-header .desktop-nav a.active {
+  color: #fff;
+}
+.site-header .desktop-nav a.active:after {
+  background: var(--bronze-light);
+}
+.hero-copy {
+  color: #fff;
+}
+.hero-copy h1 > span {
+  color: var(--bronze-light);
+}
+.hero-copy .button-secondary {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.34);
+  background: rgb(15 15 15 / 0.28);
+}
+.hero-copy .button-secondary:hover {
+  background: rgb(255 255 255 / 0.14);
+  border-color: rgb(255 255 255 / 0.6);
+}
+.hero-trust svg,
+.luxury-vision > span {
+  color: var(--bronze-light);
+  background: var(--bronze-light);
+}
+.studio-explore small {
+  color: rgb(255 255 255 / 0.62);
+}
+.hero-bottom {
+  color: rgb(255 255 255 / 0.72);
+}
+.hero-bottom a,
+.hero-bottom .scroll-indicator span {
+  color: #fff;
+}
+.hero-inner {
+  perspective: 1400px;
+}
+.hero-copy,
+.hero-visual.luxury-visual {
+  transform-style: preserve-3d;
+}
+.hero-copy {
+  transform: translateZ(22px);
+}
+.luxury-vision {
+  transform: translateZ(34px) rotateX(2deg) rotateY(-5deg);
+  transform-style: preserve-3d;
+  transition: transform 350ms var(--ease), box-shadow 350ms var(--ease);
+}
+.luxury-vision:hover {
+  transform: translateZ(50px) rotateX(-2deg) rotateY(-7deg) translateY(-4px);
+  box-shadow:
+    0 28px 60px rgb(0 0 0 / 0.34),
+    inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+.studio-explore {
+  transform: translateZ(22px);
+  transform-style: preserve-3d;
+}
+.studio-explore:hover {
+  transform: translateZ(42px) rotateX(-3deg) rotateY(-4deg) translateY(-5px);
+}
+.button {
+  transform-style: preserve-3d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .luxury-vision,
+  .studio-explore {
+    transform: none;
+  }
+}
 @media (max-width: 767px) {
   .luxury-hero-scrim {
     background:
       linear-gradient(
         90deg,
-        color-mix(in oklch, var(--background) 94%, transparent),
-        color-mix(in oklch, var(--background) 35%, transparent)
+        oklch(0.06 0.01 62 / 0.78),
+        oklch(0.06 0.01 62 / 0.32) 68%,
+        transparent
       ),
-      linear-gradient(0deg, var(--background), transparent 55%);
+      linear-gradient(0deg, oklch(0.04 0.01 62 / 0.7), transparent 58%);
   }
 }
