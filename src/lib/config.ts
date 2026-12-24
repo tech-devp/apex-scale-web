@@ -33,6 +33,7 @@ export type ReviewSubmission = {
   business: string;
   email: string;
   project: string;
+  rating?: string;
   feedback: string;
   permission: boolean;
 };
