@@ -12,7 +12,7 @@ export function Brand() {
         <path d="m16 8 9 16h-3l-6-10-6 10H7L16 8Z" fill="var(--background)" />
       </svg>
       <span>
-        APEX<span className="brand-light"> WEB</span>
+        APEX<span className="brand-light"> SCALE</span>
       </span>
     </span>
   );
