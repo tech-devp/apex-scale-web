@@ -19,7 +19,7 @@ import { pageHead } from "@/lib/config";
 import { projects } from "@/lib/data";
 import { Preview } from "@/components/apex/preview";
 import { ProjectCTA, ProjectCard, SectionHeading } from "@/components/apex/shared";
-import studioAsset from "@/assets/apex-scale-light-studio.webp.asset.json";
+import workspaceImage from "@/assets/Moody_Mid-Century_Laptop_Workspace.png";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { EnquirySection } from "@/components/apex/enquiry";
 export const Route = createFileRoute("/")({
@@ -56,15 +56,10 @@ function Home() {
   }, []);
   return (
     <div ref={content}>
-      <section className="hero">
-        <img
-          className="luxury-studio-image"
-          src={studioAsset.url}
-          alt=""
-          width={1472}
-          height={1104}
-          fetchPriority="high"
-        />
+      <section
+        className="hero"
+        style={{ backgroundImage: `url("${workspaceImage}")` }}
+      >
         <div className="luxury-hero-scrim" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-copy">
