@@ -8,8 +8,8 @@ export const Route = createFileRoute("/templates")({
   validateSearch: z.object({ category: z.string().optional(), q: z.string().optional() }),
   head: () =>
     pageHead(
-      "Templates — Customisable Website Foundations | APEX WEB",
-      "Explore APEX WEB’s original website foundations for restaurants, creatives, local businesses and startups. Personalise a concept to suit your business.",
+      "Templates — Customisable Website Foundations | APEX SCALE",
+      "Explore APEX SCALE’s original website foundations for restaurants, creatives, local businesses and startups. Personalise a concept to suit your business.",
       "/templates",
     ),
   component: Templates,

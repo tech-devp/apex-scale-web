@@ -82,13 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "APEX WEB" },
+      { title: "APEX SCALE" },
       {
         name: "description",
         content: "Thoughtful web design and development for businesses with ambition.",
       },
-      { name: "author", content: "APEX WEB" },
-      { property: "og:title", content: "APEX WEB" },
+      { name: "author", content: "APEX SCALE" },
+      { property: "og:title", content: "APEX SCALE" },
       {
         property: "og:description",
         content: "Thoughtful web design and development for businesses with ambition.",

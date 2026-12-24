@@ -19,14 +19,14 @@ import { pageHead } from "@/lib/config";
 import { projects } from "@/lib/data";
 import { Preview } from "@/components/apex/preview";
 import { ProjectCTA, ProjectCard, SectionHeading } from "@/components/apex/shared";
-import studioAsset from "@/assets/apex-studio-luxury.webp.asset.json";
+import studioAsset from "@/assets/apex-scale-light-studio.webp.asset.json";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { EnquirySection } from "@/components/apex/enquiry";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "APEX WEB — Thoughtful Web Design & Development",
-      "Purposeful websites for small and growing businesses. Explore APEX WEB’s concepts, website foundations and clear design process.",
+      "APEX SCALE — Thoughtful Web Design & Development",
+      "Purposeful websites for small and growing businesses. Explore APEX SCALE’s concepts, website foundations and clear design process.",
       "/",
     ),
   component: Home,
@@ -318,7 +318,7 @@ function Home() {
               title="From first hello to launch."
             />
             <Link to="/" hash="about" className="text-link">
-              Meet APEX WEB
+              Meet APEX SCALE
               <ArrowUpRight size={16} />
             </Link>
           </div>

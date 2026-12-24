@@ -40,6 +40,18 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("scroll", scroll);
   }, []);
   useEffect(() => {
+    if (window.location.hash !== "#contact") return;
+    const frame = requestAnimationFrame(() => {
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  useEffect(() => {
     setMenu(false);
     startTransition(() => setAbout(location.hash === "about"));
   }, [location.pathname, location.hash]);
@@ -105,7 +117,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </a>
       <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
         <div className="container header-inner">
-          <Link to="/" aria-label="APEX WEB home">
+          <Link to="/" aria-label="APEX SCALE home">
             <Brand />
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -131,7 +143,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </header>
       <Dialog open={menu} onOpenChange={setMenu}>
         <DialogContent className="mobile-menu">
-          <DialogTitle>Explore APEX WEB</DialogTitle>
+          <DialogTitle>Explore APEX SCALE</DialogTitle>
           <DialogDescription>Thoughtful websites, purposeful design.</DialogDescription>
           <nav aria-label="Mobile navigation">{links}</nav>
           <ProjectCTA />
@@ -142,7 +154,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="container">
           <div className="footer-top">
             <div>
-              <Link to="/" aria-label="APEX WEB home">
+              <Link to="/" aria-label="APEX SCALE home">
                 <Brand />
               </Link>
               <p>
@@ -190,7 +202,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <span className="eyebrow">THE STUDIO BEHIND THE SCREEN</span>
           <DialogTitle>Small studio. Thoughtful ambition.</DialogTitle>
           <DialogDescription>
-            APEX WEB is a new web design and development studio helping small and growing
+            APEX SCALE is a new web design and development studio helping small and growing
             businesses, professionals and startups build a clear, considered online presence.
           </DialogDescription>
           <div className="about-intro">
@@ -236,22 +248,21 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </li>
             ))}
           </ol>
-          <button
+          <Link
+            to="/"
+            hash="contact"
             className="button button-primary"
-            onClick={() => {
-              changeAbout(false);
-              window.location.assign("/#contact");
-            }}
+            onClick={() => setAbout(false)}
           >
             Start a Project
             <ArrowRight size={17} />
-          </button>
+          </Link>
         </DialogContent>
       </Dialog>
-      <section hidden aria-label="About APEX WEB">
-        <h2>About APEX WEB</h2>
+      <section hidden aria-label="About APEX SCALE">
+        <h2>About APEX SCALE</h2>
         <p>
-          APEX WEB is a new web design and development studio for small and growing businesses,
+          APEX SCALE is a new web design and development studio for small and growing businesses,
           professionals and startups. Our vision is a web where every business can show up with
           clarity and confidence. Our mission is to turn business needs into purposeful, accessible
           websites that are easy to use and maintain.
@@ -269,7 +280,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <a href="/">Home</a> · <a href="/catalogue">Catalogue</a> ·{" "}
           <a href="/templates">Templates</a> · <a href="/reviews">Reviews</a>
         </nav>
-        <p>Use the project and review forms to contact APEX WEB. Interactive filters require JavaScript.</p>
+        <p>Use the project and review forms to contact APEX SCALE. Interactive filters require JavaScript.</p>
       </noscript>
       <script
         type="application/ld+json"

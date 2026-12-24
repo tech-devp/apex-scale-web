@@ -1,4 +1,4 @@
-# APEX WEB
+# APEX SCALE
 
 A premium, honest website for a new web design and development studio. The owner approved TanStack Start instead of the original vanilla HTML source format.
 
@@ -8,7 +8,7 @@ Install with `bun install`, preview with `bun run dev`, and run tests with `bun 
 
 ## Editable business information
 
-All business details live in `src/lib/config.ts`. Replace only verified email, country-code WhatsApp number (digits only), public URL and optional social links. The bracketed contact values are intentionally visible; buttons cannot open invalid destinations. No fabricated contact details, testimonials, credentials or statistics are used. Social links are not displayed until real ones are supplied. Confirm offered services before publishing; the included categories are proposed from the brief, not claims of past work. No prices or guaranteed response time are published.
+Editable business details and the two owner-supplied Formspree endpoints live in `src/lib/config.ts`. Replace the bracketed public URL and optional social links only with verified details. No business phone or WhatsApp number is used for enquiries. No fabricated contact details, testimonials, credentials or statistics are used. Social links are not displayed until real ones are supplied. Confirm offered services before publishing; the included categories are proposed from the brief, not claims of past work. No prices or guaranteed response time are published.
 
 ## Projects, templates and reviews
 
@@ -16,13 +16,13 @@ Edit `src/lib/data.ts`. Add a project object with a unique id, title, category, 
 
 ## Enquiries and privacy
 
-The form validates and prepares a message. It stores nothing and sends nothing itself. Visitors review their draft and explicitly open WhatsApp or their email application, where they must send it. Contacts remain disabled until configured. Copy message is an alternative. No database, analytics, API key or paid service is required. A honeypot discourages basic automated form use; it is not a security guarantee. WhatsApp is an external destination and email uses the visitor’s own mail application. Any future Formspree, Web3Forms or Getform integration is an optional change that requires owner approval, a real configured destination and end-to-end delivery verification; it is deliberately not enabled.
+The project enquiry form submits to `https://formspree.io/f/xaejlakd`; the client review form submits to `https://formspree.io/f/xrpkorwg`. Both validate required fields in the browser, show pending, success and failure states, and include a honeypot. The website does not store submissions or add a database. Formspree processes submissions under the owner’s Formspree account; activation and actual inbox delivery must be confirmed there. Review submissions never appear on the Reviews page automatically: genuine feedback still requires permission and a manual content update. Native form actions provide a no-JavaScript fallback.
 
 ## Design and accessibility
 
-`src/styles.css` contains semantic colour tokens, typography, spacing, layout and responsive styles. Cormorant Garamond and Inter are served by Google Fonts, an external font service, with system fallbacks and display=swap. Icons use Lucide. Shared navigation and footer are in `src/components/apex/layout.tsx`. Radix dialogs provide keyboard focus trapping, Escape, backdrop closing and scroll locking. Reduced-motion preference is respected. There are no autoplaying media, fake avatars, stock client photographs or looping neon effects. The CSS concept previews use their own illustrative colours within the warm espresso, champagne and bronze direction of the surrounding site.
+`src/styles.css` contains semantic colour tokens, typography, spacing, layout and responsive styles. Cormorant Garamond and Inter are served by Google Fonts, an external font service, with system fallbacks and display=swap. Icons use Lucide. Shared navigation and footer are in `src/components/apex/layout.tsx`. Radix dialogs provide keyboard focus trapping, Escape, backdrop closing and scroll locking. Reduced-motion preference is respected. There are no autoplaying media, fake avatars, stock client photographs or looping neon effects. The CSS concept previews use their own illustrative colours within the light ivory, soft taupe, cocoa and champagne direction of the surrounding site.
 
-The homepage uses an original AI-generated studio mood illustration, explicitly labelled as not the actual office. It is optimised to WebP and served through Lovable Assets. The supplied reference image itself is not embedded. A visitor can open the creative portfolio concept from the homepage; all concept labels and existing enquiry behaviour remain intact.
+The homepage uses an original AI-generated light studio mood illustration, explicitly labelled as not the actual office. It is optimised to WebP and served through Lovable Assets. The uploaded jewellery, fashion and perfume screenshots are visual references only and are not embedded. A visitor can open the creative portfolio concept from the homepage; all concept labels and existing enquiry behaviour remain intact.
 
 ## Metadata and deployment
 
@@ -32,4 +32,4 @@ Publish using Lovable’s publishing action. This approved TanStack Start projec
 
 ## Remaining owner details
 
-Email, WhatsApp number, final public domain and optional real social links. Confirm services and supply real projects/reviews when they exist. Delivery checks and sitemap await real contact details and a public URL.
+Final public domain and optional real social links. Confirm services and supply real projects/reviews when they exist. Confirm Formspree activation and delivery in the owner’s Formspree account. The sitemap awaits a public URL.

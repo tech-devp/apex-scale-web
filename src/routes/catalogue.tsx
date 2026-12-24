@@ -8,8 +8,8 @@ export const Route = createFileRoute("/catalogue")({
   validateSearch: z.object({ category: z.string().optional(), q: z.string().optional() }),
   head: () =>
     pageHead(
-      "Catalogue — Website Concepts | APEX WEB",
-      "Explore original APEX WEB website concepts for businesses, restaurants and creatives. Filter designs and discover the thinking behind them.",
+      "Catalogue — Website Concepts | APEX SCALE",
+      "Explore original APEX SCALE website concepts for businesses, restaurants and creatives. Filter designs and discover the thinking behind them.",
       "/catalogue",
     ),
   component: Catalogue,

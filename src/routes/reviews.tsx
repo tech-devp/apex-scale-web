@@ -7,8 +7,8 @@ import { ReviewForm } from "@/components/apex/review-form";
 export const Route = createFileRoute("/reviews")({
   head: () =>
     pageHead(
-      "Client Reviews — Genuine Feedback | APEX WEB",
-      "APEX WEB publishes only genuine feedback from real clients. As a new web studio, our review collection will grow as projects are delivered.",
+      "Client Reviews — Genuine Feedback | APEX SCALE",
+      "APEX SCALE publishes only genuine feedback from real clients. As a new web studio, our review collection will grow as projects are delivered.",
       "/reviews",
     ),
   component: Reviews,
@@ -58,7 +58,7 @@ function Reviews() {
               are on the way.
             </h2>
             <p>
-              APEX WEB is a new studio. We only publish genuine feedback from real clients, so this
+              APEX SCALE is a new studio. We only publish genuine feedback from real clients, so this
               page will grow as projects are delivered.
             </p>
             <div className="button-row">

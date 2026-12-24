@@ -184,7 +184,7 @@ export function EnquirySection() {
               We couldn’t send your enquiry. Please try again.
             </p>
           )}
-          <small className="form-note">Your submission goes to APEX WEB through Formspree.</small>
+          <small className="form-note">Your submission goes to APEX SCALE through Formspree.</small>
         </form>
       </div>
     </section>

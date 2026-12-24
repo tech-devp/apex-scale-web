@@ -1,6 +1,6 @@
 /** Replace bracketed values only with verified business details. */
 export const config = {
-  brand: "APEX WEB",
+  brand: "APEX SCALE",
   tagline: "Thoughtfully designed. Purposefully built.",
   siteUrl: "[YOUR PUBLIC WEBSITE URL]",
   socials: { instagram: "[INSTAGRAM URL — OPTIONAL]", linkedin: "[LINKEDIN URL — OPTIONAL]" },

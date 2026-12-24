@@ -107,7 +107,7 @@ export function ReviewForm() {
           id="review-feedback"
           rows={5}
           required
-          placeholder="Tell us about your experience working with APEX WEB…"
+          placeholder="Tell us about your experience working with APEX SCALE…"
           {...field("feedback")}
         />
         {errors["feedback"] && (
@@ -128,7 +128,7 @@ export function ReviewForm() {
           }}
         />
         <label htmlFor="review-permission">
-          I give APEX WEB permission to publish this feedback.
+          I give APEX SCALE permission to publish this feedback.
         </label>
       </div>
       <div className="honeypot" aria-hidden="true">

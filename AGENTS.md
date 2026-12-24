@@ -32,4 +32,4 @@ use the editor.
 ## Website architecture
 - Use TanStack Start file routes with shared layout in __root; the owner approved this instead of a vanilla static site.
 - Keep editable business details in src/lib/config.ts and project/template/review content in src/lib/data.ts to support honest, simple updates.
-- Keep enquiry preparation client-only and unpersisted; the owner explicitly requests visitor-initiated WhatsApp/email drafts without a backend.
+- Keep enquiry and review submissions client-only and unpersisted; the owner explicitly requests direct Formspree delivery without a backend, and no phone or WhatsApp enquiry links.
