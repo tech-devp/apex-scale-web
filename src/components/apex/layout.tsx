@@ -5,7 +5,14 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { config, isConfigured } from "@/lib/config";
 import { ProjectCTA } from "./shared";
 import wordmark from "@/assets/Apex_Scale_Editorial_Wordmark.png";
-export function Brand() {
+export function Brand({ textOnly = false }: { textOnly?: boolean }) {
+  if (textOnly)
+    return (
+      <span className="brand brand-text" aria-hidden="true">
+        <span className="brand-apex">APEX</span>
+        <span className="brand-scale">SCALE</span>
+      </span>
+    );
   return (
     <span className="brand">
       <img className="brand-wordmark" src={wordmark} alt="APEX SCALE" />
@@ -113,7 +120,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
         <div className="container header-inner">
           <Link to="/" aria-label="APEX SCALE home">
-            <Brand />
+            <Brand textOnly />
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             {links}

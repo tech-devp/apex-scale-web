@@ -1,4 +1,10 @@
 # APEX SCALE
+## Current typography and GitHub request
+- [x] Replace the navigation logo image with premium, stacked APEX SCALE text.
+- [ ] Verify the text logo and temporary geometric heading on desktop and mobile.
+- [ ] Apply exact Okine typography when the owner supplies a licensed web font file; use Manrope temporarily.
+- [ ] Investigate the missing GitHub output when the owner supplies the repository or page URL; no GitHub API connection is available here.
+
 - [x] Shared design, navigation and accessible About modal.
 - [x] Home, Catalogue, Templates and Reviews with honest concept previews.
 - [x] Enquiry validation, context-aware drafts and unconfigured contact states.

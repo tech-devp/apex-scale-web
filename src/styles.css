@@ -54,6 +54,7 @@
   --portfolio-font: "Portfolio", "Bodoni Moda", "Stardom", Georgia, serif;
   --heading: var(--portfolio-font);
   --heading-bold: Impact, "Arial Narrow", var(--portfolio-font), sans-serif;
+  --hero-heading: "Manrope", "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
 }
 * {
@@ -2285,7 +2286,7 @@ h4 {
   gap: 24px;
 }
 .hero-copy h1 {
-  font-family: var(--heading-bold);
+  font-family: var(--hero-heading);
   font-size: clamp(56px, 6.2vw, 86px);
   line-height: 0.98;
   font-weight: 700;
@@ -3055,34 +3056,51 @@ h4 {
 .site-header .brand-wordmark {
   color: #fff;
 }
-.site-header .brand {
-  position: relative;
-  display: block;
-  width: 136px;
-  height: 50px;
-  overflow: hidden;
+.site-header .brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  min-width: 112px;
+  min-height: 48px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1;
   flex-shrink: 0;
 }
-.site-header .brand-wordmark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 172px;
-  height: 172px;
-  max-width: none;
-  object-fit: contain;
-  transform: translate(-50%, -50%);
-  filter: grayscale(1) contrast(10) invert(1);
-  mix-blend-mode: screen;
+.brand-text .brand-apex {
+  font-size: 28px;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+}
+.brand-text .brand-scale {
+  font-size: 12px;
+  letter-spacing: 0.44em;
+  padding-left: 0.44em;
 }
 @media (max-width: 767px) {
-  .site-header .brand {
-    width: 110px;
+  .site-header .brand-text {
+    min-width: 92px;
+    min-height: 44px;
+  }
+  .brand-text .brand-apex {
+    font-size: 24px;
+  }
+  .brand-text .brand-scale {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .site-header .brand-text {
+    min-width: 80px;
     height: 44px;
   }
-  .site-header .brand-wordmark {
-    width: 146px;
-    height: 146px;
+  .brand-text .brand-apex {
+    font-size: 21px;
+  }
+  .brand-text .brand-scale {
+    font-size: 9px;
   }
 }
 .site-header .desktop-nav a,
