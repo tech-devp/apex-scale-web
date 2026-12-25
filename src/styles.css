@@ -3055,6 +3055,36 @@ h4 {
 .site-header .brand-wordmark {
   color: #fff;
 }
+.site-header .brand {
+  position: relative;
+  display: block;
+  width: 136px;
+  height: 50px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.site-header .brand-wordmark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 172px;
+  height: 172px;
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  filter: grayscale(1) contrast(10) invert(1);
+  mix-blend-mode: screen;
+}
+@media (max-width: 767px) {
+  .site-header .brand {
+    width: 110px;
+    height: 44px;
+  }
+  .site-header .brand-wordmark {
+    width: 146px;
+    height: 146px;
+  }
+}
 .site-header .desktop-nav a,
 .site-header .desktop-nav button {
   color: rgb(255 255 255 / 0.78);
