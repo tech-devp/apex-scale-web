@@ -4,16 +4,11 @@ import { ArrowUpRight, Menu, Check, ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { config, isConfigured } from "@/lib/config";
 import { ProjectCTA } from "./shared";
+import wordmark from "@/assets/Apex_Scale_Editorial_Wordmark.png";
 export function Brand() {
   return (
     <span className="brand">
-      <svg width="30" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 3 30 28H21l-5-9-5 9H2L16 3Z" fill="currentColor" />
-        <path d="m16 8 9 16h-3l-6-10-6 10H7L16 8Z" fill="var(--background)" />
-      </svg>
-      <span>
-        APEX<span className="brand-light"> SCALE</span>
-      </span>
+      <img className="brand-wordmark" src={wordmark} alt="APEX SCALE" />
     </span>
   );
 }

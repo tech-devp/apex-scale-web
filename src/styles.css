@@ -278,9 +278,13 @@ button:disabled {
   letter-spacing: -0.05em;
   white-space: nowrap;
 }
-.brand svg {
-  color: var(--cyan);
-  width: 27px;
+.brand-wordmark {
+  width: 118px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center;
+  filter: invert(1) grayscale(1);
+  mix-blend-mode: screen;
 }
 .brand-light {
   font-weight: 500;
@@ -2198,8 +2202,9 @@ h4 {
   letter-spacing: 0.03em;
   font-size: 18px;
 }
-.brand svg {
-  color: var(--foreground);
+.brand-wordmark {
+  filter: invert(1) grayscale(1);
+  mix-blend-mode: screen;
 }
 .desktop-nav {
   gap: 32px;
@@ -2789,8 +2794,9 @@ h4 {
     letter-spacing: 0.07em;
     gap: 5px;
   }
-  .brand svg {
-    width: 23px;
+  .brand-wordmark {
+    width: 96px;
+    height: 38px;
   }
   .button-header {
     font-size: 9px;
@@ -3046,7 +3052,7 @@ h4 {
 }
 .site-header .brand,
 .site-header .brand-light,
-.site-header .brand svg {
+.site-header .brand-wordmark {
   color: #fff;
 }
 .site-header .desktop-nav a,
@@ -3060,6 +3066,10 @@ h4 {
 }
 .site-header .desktop-nav a.active:after {
   background: var(--bronze-light);
+}
+.site-footer .brand-wordmark {
+  filter: none;
+  mix-blend-mode: multiply;
 }
 .hero-copy {
   color: #fff;
