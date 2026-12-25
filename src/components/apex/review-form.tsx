@@ -1,6 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { config, validateReview, type ReviewSubmission } from "@/lib/config";
 import { submitFormspree } from "@/lib/formspree";
 const initial: ReviewSubmission = {
@@ -17,7 +16,6 @@ export function ReviewForm() {
   const [value, setValue] = useState(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<FormStatus>("idle");
-  const [confirmationOpen, setConfirmationOpen] = useState(false);
   const summary = useRef<HTMLDivElement>(null);
   const field = (key: ReviewField) => ({
     name: key,
@@ -52,7 +50,6 @@ export function ReviewForm() {
       setValue(initial);
       setErrors({});
       setStatus("success");
-      setConfirmationOpen(true);
     } catch {
       setStatus("error");
     }
@@ -105,25 +102,6 @@ export function ReviewForm() {
         </div>
       </div>
       <div className="field">
-        <label htmlFor="review-rating">Rating (optional)</label>
-        <select
-          id="review-rating"
-          name="rating"
-          value={value.rating ?? ""}
-          onChange={(event) => {
-            setValue((prev) => ({ ...prev, rating: event.target.value }));
-            setStatus("idle");
-          }}
-        >
-          <option value="">Choose a rating</option>
-          <option value="5">5 / 5 — Excellent</option>
-          <option value="4">4 / 5 — Very good</option>
-          <option value="3">3 / 5 — Good</option>
-          <option value="2">2 / 5 — Could be better</option>
-          <option value="1">1 / 5 — Needs improvement</option>
-        </select>
-      </div>
-      <div className="field">
         <label htmlFor="review-feedback">Your feedback *</label>
         <textarea
           id="review-feedback"
@@ -174,20 +152,6 @@ export function ReviewForm() {
       <small className="form-note">
         Submitting does not publish your review. We publish only genuine feedback with permission.
       </small>
-      <Dialog open={confirmationOpen} onOpenChange={setConfirmationOpen}>
-        <DialogContent className="apex-dialog confirmation-dialog">
-          <span className="eyebrow">THANK YOU</span>
-          <DialogTitle>Your review has been received.</DialogTitle>
-          <DialogDescription>
-            Thanks for sharing your review and rating with APEX SCALE. We’ll review your feedback and
-            contact you if we need any follow-up before publishing.
-          </DialogDescription>
-          <button className="button button-primary" type="button" onClick={() => setConfirmationOpen(false)}>
-            Close
-            <ArrowRight size={17} />
-          </button>
-        </DialogContent>
-      </Dialog>
     </form>
   );
 }

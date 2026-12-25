@@ -51,10 +51,9 @@
   --s8: 72px;
   --s9: 112px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --portfolio-serif: "Portfolio", "Bodoni Moda", "Stardom", Georgia, serif;
-  --portfolio-condensed: "Oswald", Impact, "Arial Narrow", sans-serif;
-  --heading: var(--portfolio-serif);
-  --heading-bold: var(--portfolio-condensed);
+  --portfolio-font: "Portfolio", "Bodoni Moda", "Stardom", Georgia, serif;
+  --heading: var(--portfolio-font);
+  --heading-bold: Impact, "Arial Narrow", var(--portfolio-font), sans-serif;
   --font-body: "Inter", sans-serif;
 }
 * {
@@ -2158,7 +2157,7 @@ h2 {
 }
 h3,
 h4 {
-  font-family: var(--portfolio-serif);
+  font-family: var(--font-body);
   letter-spacing: -0.02em;
 }
 .site-header {
@@ -2578,29 +2577,8 @@ h4 {
   font-size: 44px;
 }
 .apex-dialog {
-  color: #fff;
-  background: rgb(16 16 16 / 0.74);
-  border: 1px solid rgb(255 255 255 / 0.22);
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
-  box-shadow:
-    0 24px 80px rgb(0 0 0 / 0.42),
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    inset 0 0 0 1px rgb(255 255 255 / 0.05);
-}
-.apex-dialog h2,
-.apex-dialog h3,
-.apex-dialog h4,
-.apex-dialog p,
-.apex-dialog [data-slot="dialog-title"],
-.apex-dialog [data-slot="dialog-description"] {
-  color: inherit;
-}
-.apex-dialog [data-slot="dialog-description"] {
-  color: rgb(255 255 255 / 0.7);
-}
-.confirmation-dialog {
-  max-width: 520px;
+  background: color-mix(in oklch, var(--card) 97%, transparent);
+  box-shadow: var(--shadow);
 }
 .apex-dialog h2 {
   font-family: var(--heading);
@@ -3064,31 +3042,7 @@ h4 {
   background: color-mix(in oklch, var(--card) 70%, transparent);
 }
 .mobile-menu {
-  color: #fff;
-  background: rgb(16 16 16 / 0.7);
-  border: 1px solid rgb(255 255 255 / 0.22);
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
-  box-shadow:
-    0 24px 80px rgb(0 0 0 / 0.42),
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    inset 0 0 0 1px rgb(255 255 255 / 0.05);
-}
-.mobile-menu [data-slot="dialog-title"] {
-  font-family: var(--portfolio-serif);
-  color: #fff;
-}
-.mobile-menu [data-slot="dialog-description"] {
-  color: rgb(255 255 255 / 0.68);
-}
-.mobile-menu nav a,
-.mobile-menu nav button {
-  color: rgb(255 255 255 / 0.82);
-}
-.mobile-menu nav a:hover,
-.mobile-menu nav button:hover {
-  color: #fff;
-  background: rgb(255 255 255 / 0.1);
+  border: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
 }
 .site-header .brand,
 .site-header .brand-light,
@@ -3176,12 +3130,6 @@ h4 {
   }
 }
 @media (max-width: 767px) {
-  .apex-dialog,
-  .mobile-menu {
-    width: min( calc(100% - 32px), 520px);
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-  }
   .luxury-hero-scrim {
     background:
       linear-gradient(
